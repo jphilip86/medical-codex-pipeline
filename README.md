@@ -127,7 +127,7 @@ To https://github.com/jphilip86/medical-codex-pipeline.git
  ! [remote rejected] main -> main (pre-receive hook declined)
 error: failed to push some refs to 'https://github.com/jphilip86/medical-codex-pipeline.git'
 
-UPDATE:9/12 I was able to start a new repo on  my other machine, then clone it in vscode.Then was able to run the code and did git push . However the out put folders were not being pushed.
+UPDATE:9/12 I was able to start a new repo on  my other machine, then clone it in vscode.Then was able to run the code and did git push . However the out put folders were not being pushed and I could only manage to push 1 out of 7 output folders. Sorry!
 
 
 # ERROR 4 9/10
