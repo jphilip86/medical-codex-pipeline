@@ -65,7 +65,7 @@ Had spoken with Mo today 9/12  and we agreed to start from scratch, I went to my
 
 # ERRORS #1 9/10 and 9/9
 I was getting this error constantly- 
-"The command git push -u origin main failed because you are trying to push a file that is too large for GitHub. The specific file is output/csv/sct2_Description_Full.csv, which is 367.65 MB, exceeding GitHub's 100 MB file size limit.
+"The command git push -u origin main failed because you are trying to push a file that is too large for GitHub. The specific file is output/csv/sct2_Description_Full.csv, which is 367.65 MB, exceeding GitHub's 100 MB file size limit. Consulting Google Gemini :
 
 To fix this, you need to use Git Large File Storage (LFS). Git LFS replaces large files in your repository with text pointers, while the actual file content is stored on a remote server, allowing you to bypass GitHub's size limit.
 
@@ -139,3 +139,6 @@ While attempting to push the  process was taking too long
 I increased  Git's HTTP Post Buffer by increasing the size of the HTTP buffer on local machine allowing Git to send more data in a single request, which can prevent timeouts.
 git config --global http.postBuffer 524288000
 This command sets the buffer to 500 MB (524,288,000 bytes)
+
+# TAKEAWAY
+I have developed a greater understanding of the power of these programs though there's much to learn, I have been able to get the output for the fileson my local folder but was unable to push it to the remote repo.
