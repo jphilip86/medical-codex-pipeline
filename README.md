@@ -141,4 +141,4 @@ git config --global http.postBuffer 524288000
 This command sets the buffer to 500 MB (524,288,000 bytes)
 
 # TAKEAWAY
-I have developed a greater understanding of the power of these programs though there's much to learn, I have been able to get the output for the fileson my local folder but was unable to push it to the remote repo.
+I have developed a greater understanding of the power of these programs though there's much to learn, I have processed output for all files but was unable to push 2 large files.
