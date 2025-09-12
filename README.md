@@ -30,6 +30,10 @@ Create Python scripts that can process each medical codex listed below into stan
 - LOINC: https://loinc.org/downloads/
 - ICD-10: https://www.cms.gov/medicare/coding-billing/icd-10-codes
 - HCPCS: https://www.cms.gov/medicare/coding-billing/hcpcscode
+- https://www.nlm.nih.gov/healthit/snomedct/archive.html
+https://download.cms.gov/nppes/NPI_Files.html
+https://www.nlm.nih.gov/research/umls/rxnorm/docs/rxnormfiles.html
+https://icdcdn.who.int/icd10/index.html
 
 
 ### Tools Used
@@ -53,7 +57,7 @@ pPython scripts for each codex
 Contains 1 common reusable function 
 
 
-I began working on this project since last week. Since coding is totally new for me , it was very frustrating at times when the code wouldn't work.  On Vs code it was showing 10000 changes , I had deleted a git extension to resolve
+I began working on this project since last week. Since coding is totally new for me , it was very frustrating ! at times when the code wouldn't work.  On Vs code it was showing 10000 changes , I had deleted a git extension to resolve
 this and then the new error was showing "no source
 control providers detected". I later reinstalled the git extension. I then reinstalled vs code and then used a new folder for the project. A lot of searching later...9/8
 
@@ -69,7 +73,7 @@ I tried the following Solution:
 
 Using Git LFS
 
-Install Git LFS: If you don't already have it, download and install Git LFS on your local machine.
+Install Git LFS: 
 Initialize Git LFS: From your project's root directory, run the following command to initialize Git LFS for your repository.
 it lfs install
 
@@ -80,28 +84,18 @@ git lfs track "output/csv/sct2_Description_Full.csv"
 
 Add the .gitattributes file: The git lfs track command creates or updates a .gitattributes file. You need to commit this file to your repository.
 
-git add .gitattributes
-
-Remove the large file from Git's history: Since you've already committed the large file, you need to remove it from Git's history and add it back using LFS. This is the most crucial step. This requires a force-push, so be careful.
-
-Warning: This will rewrite your Git history. Only do this if you are sure you know what you are doing and no other developers are working on this branch.
-
-Step A: Filter-repo
-First, you'll need a tool to rewrite your history, as a simple git rm won't work on older commits. The recommended tool is git filter-repo.
-
-To install it: pip install git-filter-repo
-
-Step B: Rewrite History
-Then, run this command to rewrite the history of your repository, replacing all instances of the large file with LFS pointers.
-
-git filter-repo --path "output/csv/sct2_Description_Full.csv" --force
-
-Step C: Force Push
-Finally, force push your rewritten branch.
-
 git push -f origin main
 
-Push the LFS objects: After successfully rewriting the history and pushing the pointers, the git push command will automatically upload the large file's content to the LFS server.
+Unfortunately I was only able to push one output file out of the 7 even with all the tries.
+***error message***
+remote: warning: File output/csv/RXNATOMARCHIVE.csv is 77.66 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB
+remote: error: Trace: a41ee08bc3969382752f9d312bbafdd2c673cf518047f7f4b2f4a6d55cad745a
+remote: error: See https://gh.io/lfs for more information.
+remote: error: File output/csv/sct2_Description_Full.csv is 367.65 MB; this exceeds GitHub's file size limit of 100.00 MB
+remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.  
+To https://github.com/jphilip86/medical-codex-pipeline.git
+ ! [remote rejected] main -> main (pre-receive hook declined)
+error: failed to push some refs to 'https://github.com/jphilip86/medical-codex-pipeline.git'
 
 # ERROR #2
 If I moved the utils folder with common_functions.py into the root folder the scripts fail to save as cvs output
@@ -138,3 +132,10 @@ UPDATE:9/12 I was able to start a new repo on  my other machine, then clone it i
 
 # ERROR 4 9/10
 I was having a hard time with NPI data as it showed " unable to process due to memory restrictions" due to the massive CSV file loading into memory all at once, which was causing a memory allocation failure. The pandas portion of the  code was not crashing because it was limited to reading only 1000 rows using the nrows parameter. However,  polars code was attempting to load the entire npidata_pfile_20050523-20250810.csv file, which was too large for the  system's RAM.
+
+
+# ERROR 5
+While attempting to push the  process was taking too long
+I increased  Git's HTTP Post Buffer by increasing the size of the HTTP buffer on local machine allowing Git to send more data in a single request, which can prevent timeouts.
+git config --global http.postBuffer 524288000
+This command sets the buffer to 500 MB (524,288,000 bytes)
