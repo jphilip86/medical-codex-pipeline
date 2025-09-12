@@ -39,15 +39,27 @@ Create Python scripts that can process each medical codex listed below into stan
 - **Git/GitHub**: Version control and collaboration
 - **VS Code**: Code editor
 
+# .gitignore
+Created to exclude raw data files, especially large ones that Github was not enabling to save to the repository, added in *.txt, *.xml, *.zip
+# /input
+Folder for input files  excluded via .gitignore
+# /output
+ Folder for output files
+# /requirements.txt
+Packages that are needed for this assignment
+# /Scripts
+pPython scripts for each codex
+# /utils/common_functions.py
+Contains 1 common reusable function 
 
 
-I began working on this project since last week. On Vs code it was showing 10000 changes , I had deleted a git extension to resolve
-this and then the new error was no source
-control providers detected. I later reinstalled the git extension. I then reinstalled vs code and then used a new folder for the project. A lot of searching later...9/8
+I began working on this project since last week. Since coding is totally new for me , it was very frustrating at times when the code wouldn't work.  On Vs code it was showing 10000 changes , I had deleted a git extension to resolve
+this and then the new error was showing "no source
+control providers detected". I later reinstalled the git extension. I then reinstalled vs code and then used a new folder for the project. A lot of searching later...9/8
 
-Had spoken with Mo today and we agreed to start from scratch, I went to my other pc and re made the git hub repo and will attempt pushing 
+Had spoken with Mo today 9/12  and we agreed to start from scratch, I went to my other pc and re made the git hub repo and will attempt pushing. 
 
-# ERRORS #1 9/10
+# ERRORS #1 9/10 and 9/9
 I was getting this error constantly- 
 "The command git push -u origin main failed because you are trying to push a file that is too large for GitHub. The specific file is output/csv/sct2_Description_Full.csv, which is 367.65 MB, exceeding GitHub's 100 MB file size limit.
 
@@ -98,7 +110,9 @@ Traceback (most recent call last):
     from utils.common_functions import save_to_formats
 ModuleNotFoundError: No module named 'utils.common_functions'
 
-However if I keep the utils folder inside the scripts folder then the save to csv function works and i dont get the error of module not found
+However if I keep the utils folder inside the scripts folder then the save to csv function works and i dont get the error of module not found. 
+
+Update : Finally it worked after adding import os and sys to show the path to the folder 
 
 # ERROR 3 I am able to git add and commit but cant git push
 
@@ -119,5 +133,8 @@ To https://github.com/jphilip86/medical-codex-pipeline.git
  ! [remote rejected] main -> main (pre-receive hook declined)
 error: failed to push some refs to 'https://github.com/jphilip86/medical-codex-pipeline.git'
 
-# ERROR 4
+UPDATE:9/12 I was able to start a new repo on  my other machine, then clone it in vscode.Then was able to run the code and did git push . However the out put folders were not being pushed.
+
+
+# ERROR 4 9/10
 I was having a hard time with NPI data as it showed " unable to process due to memory restrictions" due to the massive CSV file loading into memory all at once, which was causing a memory allocation failure. The pandas portion of the  code was not crashing because it was limited to reading only 1000 rows using the nrows parameter. However,  polars code was attempting to load the entire npidata_pfile_20050523-20250810.csv file, which was too large for the  system's RAM.
