@@ -1,3 +1,34 @@
+# Raw data files (exclude from repo)
+input/
+*.txt
+*.xml
+*.zip
+*.csv
+*.RRF
+*.txt
+
+# datasets
+input/HCPC2025_OCT_ANWEB.csv
+input/icd10cm_order_2025.txt
+input/icd102019syst_codes.txt
+input/Loinc.csv
+input/npidata_pfile_20050523-20250810.csv
+input/RXNATOMARCHIVE.RRF
+input/sct2_Description_Full-en_US1000124_20250901.txt
+output/csv/icd10cm_order_2025.csv
+output/csv/icd10WHO2019syst_code2025.csv
+output/csv/loinc_small.csv
+output/csv/npi_short.csv
+output/csv/RXNATOMARCHIVE.csv
+output/csv/sct2_Description_Full.csv
+output/csv/HCPC2025_OCT_ANWEB.csv
+
+# IDE
+.vscode/
+.idea/
+
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -25,6 +56,12 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
 
 # PyInstaller
 #  Usually these files are written by a python script from a template

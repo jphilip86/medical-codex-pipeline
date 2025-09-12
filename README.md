@@ -1,2 +1,123 @@
 # medical-codex-pipeline
 Assignment
+
+
+# Medical Codex Data Pipeline Assignment
+Medical Codex Data Pipeline Assignment
+Real-World Context
+This assignment simulates actual work you'd do as a data engineer or data scientist in healthcare technology. Companies like Epic, Cerner, or health insurance providers maintain exactly these types of data pipelines to ensure their systems have current medical coding standards.
+
+# Scenario
+You are a data scientist at a healthcare software company. Your team maintains updated reference lists of medical codexes that are critical for the company's products. These codexes change regularly, so you need to build a robust data pipeline to keep them current.
+
+
+# Target Medical Codexes
+
+SNOMED CT (US) - Clinical terminology
+ICD-10-CM (US) - Diagnosis codes
+ICD-10 (WHO) - International diagnosis codes
+HCPCS (US) - Healthcare procedure codes
+LOINC (US) - Laboratory test codes
+RxNorm (US) - Medication codes
+NPI (US) - Healthcare provider identifiers
+
+## Assignment Overview
+Create Python scripts that can process each medical codex listed below into standardized CSV format. Your pipeline should handle data cleaning, validation, and format conversion for production use.
+
+
+### Data Sources
+
+- LOINC: https://loinc.org/downloads/
+- ICD-10: https://www.cms.gov/medicare/coding-billing/icd-10-codes
+- HCPCS: https://www.cms.gov/medicare/coding-billing/hcpcscode
+
+
+### Tools Used
+- **Python**: Primary programming language
+- **Pandas**: Data manipulation and analysis
+- **Jupyter Notebooks**: Interactive data exploration
+- **Git/GitHub**: Version control and collaboration
+- **VS Code**: Code editor
+
+
+
+I began working on this project since last week. On Vs code it was showing 10000 changes , I had deleted a git extension to resolve
+this and then the new error was no source
+control providers detected. I later reinstalled the git extension. I then reinstalled vs code and then used a new folder for the project. A lot of searching later...9/8
+
+Had spoken with Mo today and we agreed to start from scratch, I went to my other pc and re made the git hub repo and will attempt pushing 
+
+# ERRORS #1 9/10
+I was getting this error constantly- 
+"The command git push -u origin main failed because you are trying to push a file that is too large for GitHub. The specific file is output/csv/sct2_Description_Full.csv, which is 367.65 MB, exceeding GitHub's 100 MB file size limit.
+
+To fix this, you need to use Git Large File Storage (LFS). Git LFS replaces large files in your repository with text pointers, while the actual file content is stored on a remote server, allowing you to bypass GitHub's size limit.
+
+I tried the following Solution: 
+
+Using Git LFS
+
+Install Git LFS: If you don't already have it, download and install Git LFS on your local machine.
+Initialize Git LFS: From your project's root directory, run the following command to initialize Git LFS for your repository.
+it lfs install
+
+Track the large file: Tell Git LFS to start tracking your large file by specifying its path or a file type. It's often best to track by file extension.
+
+git lfs track "output/csv/sct2_Description_Full.csv"
+
+
+Add the .gitattributes file: The git lfs track command creates or updates a .gitattributes file. You need to commit this file to your repository.
+
+git add .gitattributes
+
+Remove the large file from Git's history: Since you've already committed the large file, you need to remove it from Git's history and add it back using LFS. This is the most crucial step. This requires a force-push, so be careful.
+
+Warning: This will rewrite your Git history. Only do this if you are sure you know what you are doing and no other developers are working on this branch.
+
+Step A: Filter-repo
+First, you'll need a tool to rewrite your history, as a simple git rm won't work on older commits. The recommended tool is git filter-repo.
+
+To install it: pip install git-filter-repo
+
+Step B: Rewrite History
+Then, run this command to rewrite the history of your repository, replacing all instances of the large file with LFS pointers.
+
+git filter-repo --path "output/csv/sct2_Description_Full.csv" --force
+
+Step C: Force Push
+Finally, force push your rewritten branch.
+
+git push -f origin main
+
+Push the LFS objects: After successfully rewriting the history and pushing the pointers, the git push command will automatically upload the large file's content to the LFS server.
+
+# ERROR #2
+If I moved the utils folder with common_functions.py into the root folder the scripts fail to save as cvs output
+Traceback (most recent call last):
+  File "c:\Users\jaison\Downloads\REPOS\medical-codex-pipeline\scripts\loinc_processor.py", line 4, in <module>
+    from utils.common_functions import save_to_formats
+ModuleNotFoundError: No module named 'utils.common_functions'
+
+However if I keep the utils folder inside the scripts folder then the save to csv function works and i dont get the error of module not found
+
+# ERROR 3 I am able to git add and commit but cant git push
+
+(.venv) PS C:\Users\jaison\Downloads\REPOS\medical-codex-pipeline> git push --set-upstream origin main
+Uploading LFS objects: 100% (2/2), 386 MB | 0 B/s, done.
+Enumerating objects: 43, done.
+Counting objects: 100% (43/43), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (28/28), done.
+Writing objects: 100% (43/43), 39.98 MiB | 16.25 MiB/s, done.
+Total 43 (delta 12), reused 39 (delta 10), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (12/12), done.
+remote: error: Trace: c8fa6661bb02807e10393150e0a7c52b9c72fe186c3ff6d375d69c419f1edb23
+remote: error: See https://gh.io/lfs for more information.
+remote: error: File output/csv/sct2_Description_Full.csv is 367.65 MB; this exceeds GitHub's file size limit of 100.00 MB
+remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.
+To https://github.com/jphilip86/medical-codex-pipeline.git
+ ! [remote rejected] main -> main (pre-receive hook declined)
+error: failed to push some refs to 'https://github.com/jphilip86/medical-codex-pipeline.git'
+
+# ERROR 4
+I was having a hard time with NPI data as it showed " unable to process due to memory restrictions" due to the massive CSV file loading into memory all at once, which was causing a memory allocation failure. The pandas portion of the  code was not crashing because it was limited to reading only 1000 rows using the nrows parameter. However,  polars code was attempting to load the entire npidata_pfile_20050523-20250810.csv file, which was too large for the  system's RAM.
